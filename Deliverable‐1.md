@@ -1,0 +1,35 @@
+# Deliverable #1 — Project Base
+
+## Verbal Model
+
+FutStats is a football statistics dashboard that allows users to visualize
+and manage information about teams, players, and matches. Admin users have
+full CRUD access. Standard users can browse statistics, apply filters,
+and view performance charts by team and player.
+
+**Actors:**
+- **Admin:** full management (CRUD) of teams, players, and matches.
+- **User:** read-only access to statistics, filters, and charts.
+
+**Value proposition:** centralize football statistics in a modern,
+interactive interface with geographic stadium visualization powered by Leaflet.
+
+## Class Diagram
+[Insert class diagram image here]
+
+Main entities:
+- **Team:** football club with season statistics
+- **Player:** player associated to a team
+- **Match:** game between two teams with detailed metrics
+- **User:** system user with role (admin / user)
+
+## Architecture Diagram
+[Insert architecture diagram image here]
+
+**Frontend SPA layers:**
+1. **Views** — pages mapped to routes
+2. **Components** — reusable UI (tables, charts, filters)
+3. **Stores (Pinia)** — global state per domain
+4. **Services** — business logic and data access
+5. **Utils** — side-effect-free helpers
+6. **LocalStorage** — temporary persistence (database mock)
