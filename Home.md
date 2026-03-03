@@ -1,17 +1,17 @@
-# FutStats — Wiki del Proyecto
+# FutStats — Project Wiki
 
-Dashboard web de estadísticas de fútbol desarrollado como proyecto académico.
+A football statistics dashboard developed as an academic frontend project.
 
-## Integrantes
-| Rol | Nombre |
+## Team Members
+| Role | Name |
 |---|---|
-| Arquitecto | [Nombre] |
-| Dev Frontend | [Nombre] |
-| Dev Frontend | [Nombre] |
+| Architect | [Name] |
+| Frontend Dev | [Name] |
+| Frontend Dev | [Name] |
 
-## Páginas de esta Wiki
+## Wiki Pages
 
-- [Entregable #1](Entregable-1) — Modelo verbal, diagrama de clases y arquitectura
-- [Guía de Estilo](Guia-de-Estilo) — Linter, Prettier y convenciones de código
-- [Reglas de Programación](Reglas-de-Programacion) — Reglas por categoría (rutas, vistas, servicios, etc.)
-- [Pantallazos](Pantallazos) — Capturas de las secciones principales de la app
+- [Deliverable #1](Deliverable-1) — Verbal model, class diagram and architecture
+- [Style Guide](Style-Guide) — Linter, Prettier and code conventions
+- [Programming Rules](Programming-Rules) — Rules by category (routes, views, services, etc.)
+- [Screenshots](Screenshots) — Captures of the main sections of the app
