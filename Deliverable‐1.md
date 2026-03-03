@@ -17,7 +17,7 @@ and view performance charts by team and player.
 interactive interface with geographic stadium visualization powered by Leaflet.
 
 ## Class Diagram
-[Insert class diagram image here]
+<img width="442" height="1060" alt="DiagramaFutbol drawio" src="https://github.com/user-attachments/assets/a74fe884-cd25-434c-afdf-922e0e654b7d" />
 
 Main entities:
 - **Team:** football club with season statistics
@@ -26,7 +26,6 @@ Main entities:
 - **User:** system user with role (admin / user)
 
 ## Architecture Diagram
-[Insert architecture diagram image here]
 
 **Frontend SPA layers:**
 1. **Views** — pages mapped to routes
