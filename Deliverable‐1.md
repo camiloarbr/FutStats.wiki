@@ -1,4 +1,6 @@
 # Deliverable #1 — Project Base
+## Logo
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/7d19d890-32d5-43ff-b9fe-70f797bee5e6" />
 
 ## Verbal Model
 
