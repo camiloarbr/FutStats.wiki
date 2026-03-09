@@ -5,9 +5,9 @@ A football statistics dashboard developed as an academic frontend project.
 ## Team Members
 | Role | Name |
 |---|---|
-| Architect | [Name] |
-| Frontend Dev | [Name] |
-| Frontend Dev | [Name] |
+| Architect | Camilo |
+| Frontend Dev | Samuel |
+| Frontend Dev | Victor |
 
 ## Wiki Pages
 
