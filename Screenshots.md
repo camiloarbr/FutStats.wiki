@@ -7,7 +7,7 @@ Screenshots of the 3 most important sections of the application.
 
 
 ## Dashboard — Home
-[Insert screenshot here]
+<img width="1190" height="663" alt="image" src="https://github.com/user-attachments/assets/d1e0cf0c-9c0f-4d01-a852-6d106322fe0b" />
 
 ## Teams — Statistics Table & Charts
 [Insert screenshot here]
