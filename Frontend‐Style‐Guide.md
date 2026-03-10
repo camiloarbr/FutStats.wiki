@@ -1,202 +1,53 @@
-# FutStats Frontend - Style Guide
+# Prettier and ESLint
 
-## 📌 Essential Rules
-These rules are mandatory and apply across the entire frontend codebase:
+Prettier and ESLint are code formatting and linting tools for the frontend. They keep the codebase consistent and help catch issues in TypeScript and Vue code.
 
-- **Typed Functions:** All methods and functions must define parameter types and return
-  types. No implicit `any`.
-- **Route–View Mapping:** Every route must be associated with a view component.
-  No orphan routes.
-- **Single File Components:** Every view must be defined as a Single File Component
-  (SFC) with `.vue` extension.
-- **Environment Variables:** Every environment variable must be defined in a `.env`
-  file (and `.env.example` for documentation). Use the `VITE_` prefix for all
-  client-exposed variables.
-- **Imports:** Group imports in alphabetical order within each group.
-  External packages first, then internal (`@/`). Always use the `@/` alias for `src/`.
-- **Formatting:** Run `npm run format` (Prettier) and `npm run lint` (ESLint)
-  before every commit.
-- **Error Handling:** Handle errors at the appropriate layer.
-  Show user-friendly messages in the UI.
+## Why Use Them?
 
----
+- **Prettier**: Automatically formats code (indentation, quotes, semicolons, etc.).
+- **ESLint**: Detects errors, bad practices, and code quality issues.
 
-## 🧩 Components
+## When and Where to Use Them?
 
-- **Single Responsibility:** Each component should do one thing well.
-  Split large components into smaller, focused ones.
-- **Props & Emits:** Always define props with types using `defineProps<T>()`
-  and `defineEmits<T>()` with TypeScript interfaces.
-- **Typed Functions:** All methods and functions must declare parameter and
-  return types (see Essential Rules).
-- **Clear Naming:** Use PascalCase and multi-word names to avoid conflicts
-  with native HTML elements (e.g., `StatCard.vue`, `DataTable.vue`).
-- **Template Structure:** Keep templates readable. Extract complex expressions
-  into computed properties or methods.
-- **No Raw Logic in Template:** Avoid inline business logic.
-  Use computed properties or methods for transformations.
-- **Organize by Feature:** Place shared components in `components/`.
-  Group feature-specific components in subfolders
-  (e.g., `components/charts/`, `components/tables/`).
-```typescript
-<script setup lang="ts">
-interface Props {
-  title: string
-  value?: number
-}
+- **Where**: In the `frontend/` directory (where `package.json` is located).
+- **When**:
+  - Before committing changes, to keep formatting consistent.
+  - In CI pipelines (e.g., GitHub Actions), to enforce style and quality.
+  - When working in a team, to unify code style.
 
-const props = withDefaults(defineProps<Props>(), { value: 0 })
-defineEmits<{ (e: 'select', id: number): void }>()
-</script>
+## Installation
 
-<template>
-  <div class="card">
-    <h3>{{ props.title }}</h3>
-    <span>{{ props.value }}</span>
-  </div>
-</template>
+Dependencies are already in the project. To install them:
+```bash
+cd frontend
+npm install
 ```
 
----
+## Configuration
 
-## 🖼️ Views (Pages)
+- **Prettier**: `.prettierrc.json` — semicolons, single quotes, print width 100.
+- **ESLint**: `eslint.config.ts` — rules for Vue, TypeScript, and Prettier compatibility.
 
-- **Single File Components:** Every view must be a `.vue` SFC (see Essential Rules).
-- **Route Mapping:** Each route maps to exactly one view component in `views/`.
-- **File Naming:** Use PascalCase with the `View` suffix
-  (e.g., `HomeView.vue`, `TeamsView.vue`).
-- **Layout Composition:** Views render inside the layout defined in `App.vue`
-  via `<RouterView />`.
-- **Data Fetching:** All data fetching must go through services or stores.
-  Never fetch directly from a view.
-- **Meta Titles:** Set `meta.title` in route definitions.
-- **Global State:** Global state must be managed via Pinia stores.
-- **No Business Logic:** Views must not contain business logic.
-- **Organize by Feature:** Group views in subfolders when applicable
-  (e.g., `views/teams/`, `views/players/`, `views/matches/`).
+## Usage
 
----
-
-## 🗄️ Stores (Pinia)
-
-- **Single Responsibility:** One store per domain
-  (e.g., `useTeamsStore`, `usePlayersStore`, `useMatchesStore`).
-- **Setup Syntax:** Always use the Composition-style store with `ref`,
-  `computed`, and functions. Return only what needs to be exposed.
-- **No Direct Mutations:** Use actions to modify state. Never mutate store
-  state directly from components when logic is involved.
-- **Always Typed:** Store state must always be explicitly typed.
-- **Store Naming:** Use camelCase with the `use` prefix
-  (e.g., `useTeamsStore`, `useAuthStore`).
-```typescript
-import { ref } from 'vue'
-import { defineStore } from 'pinia'
-import type { TeamInterface } from '@/interfaces/TeamInterface'
-
-export const useTeamsStore = defineStore('teams', () => {
-  const teams = ref<TeamInterface[]>([])
-
-  return { teams }
-})
+### Format Code with Prettier
+```bash
+cd frontend
+npm run format
 ```
 
----
+Formats all files in `src/` according to Prettier configuration.
 
-## 📑 Interfaces
-
-- **Single File per Entity:** One interface per file in `src/interfaces/`
-  (e.g., `TeamInterface.ts`, `PlayerInterface.ts`).
-- **Interface Naming:** PascalCase with the mandatory `Interface` suffix.
-- **Consistency:** Use camelCase for all property names.
-- **Dates:** Use `Date` type for all date fields.
-- **Relations:** Represent relations as IDs (e.g., `teamId`, `homeTeamId`),
-  not as nested objects. Avoid circular dependencies.
-```typescript
-export interface PlayerInterface {
-  id: number
-  fullName: string
-  position: string
-  nationality: string
-  shirtNumber: number
-  matchesPlayed: number
-  goals: number
-  assists: number
-  shots: number
-  passes: number
-  yellowCards: number
-  redCards: number
-  minutesPlayed: number
-  imageUrl: string
-
-  // relations
-  teamId: number
-}
+### Run ESLint
+```bash
+cd frontend
+npm run lint
 ```
 
----
+Runs ESLint (and Oxlint) with auto-fix where possible and uses cache for faster runs.
 
-## 📦 DTOs
-
-- **Input data only:** A DTO describes what is sent to create or update a record.
-  It never includes `id` or fields automatically generated by the service.
-- **Derived from interface:** Use `Omit<Interface, 'id'>` to keep a single
-  source of truth.
-```typescript
-export type CreatePlayerDTO = Omit<PlayerInterface, 'id'>
-export type CreateMatchDTO  = Omit<MatchInterface,  'id'>
-```
-
----
-
-## 🛤️ Router
-
-- **Route–View Association:** Every route must point to a view component.
-  Routes must never directly reference reusable components.
-- **Named Routes:** Always use named routes. Reference via `{ name: 'teams.index' }`.
-- **Route Naming:** Use dot notation for nested concepts
-  (e.g., `teams.index`, `teams.show`, `teams.create`, `teams.edit`).
-- **RESTful Paths:** Use descriptive, RESTful paths. Avoid verbs in the path.
-  - ✅ `/teams`, `/teams/:id`, `/teams/:id/edit`
-  - ❌ `/getTeams`, `/teamDetails`
-- **Meta Fields:** Every route must define `meta.title` and `meta.requiresAuth`.
-- **Auth Guards:** Navigation guards must be defined in the router, not in views.
-```typescript
-{
-  path: '/teams/:id/edit',
-  name: 'teams.edit',
-  component: TeamEditView,
-  meta: { title: 'Edit Team', requiresAuth: true },
-}
-```
-
----
-
-## 🔌 Services
-
-- **Classes with static methods:** One service per domain. Never instantiate —
-  call as `TeamService.getAll()`.
-- **Read operations:** Return typed values from the store
-  (e.g., `TeamInterface[]`, `PlayerInterface | undefined`).
-- **Create operations:** Accept a DTO, not the full entity. The service
-  assigns `id` and any auto-generated fields, then pushes to the store.
-```typescript
-static create(dto: CreateTeamDTO): void {
-  const id = useTeamsStore().teams.length + 1
-  useTeamsStore().teams.push({ id, ...dto })
-}
-```
-
----
-
-## 🛠️ Utils
-
-- **Classes with static methods:** One file per concern
-  (e.g., `Formatters.ts`, `LocalStorageUtils.ts`).
-  Never export loose functions.
-- **No side effects:** Input → predictable output. Never mutate global state.
-- **No store access:** Utils must not call or import stores.
-```typescript
-Formatters.formatDate(date)
-Formatters.formatScore(homeScore, awayScore)
-LocalStorageUtils.seed()
+### Run ESLint Only (without Oxlint)
+```bash
+cd frontend
+npm run lint:eslint
 ```
