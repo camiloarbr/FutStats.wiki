@@ -22,12 +22,12 @@ interactive interface with geographic stadium visualization powered by Leaflet.
 Main entities:
 - **Team:** football club with season statistics
 - **Player:** player associated to a team
-![FutStats-Architecture (1) (1)](https://github.com/user-attachments/assets/a93ce237-f0ea-452e-a02d-ef76169e293d)
 
 - **Match:** game between two teams with detailed metrics
 - **User:** system user with role (admin / user)
 
 ## Architecture Diagram
+![FutStats-Architecture (1) (2)](https://github.com/user-attachments/assets/cc102dc5-459f-45a0-a17a-2b2304b03b4e)
 
 
 
