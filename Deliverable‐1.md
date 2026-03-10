@@ -27,6 +27,8 @@ Main entities:
 
 ## Architecture Diagram
 <img width="1247" height="675" alt="image" src="https://github.com/user-attachments/assets/eb888100-19d6-4cba-a6ca-9ccee5d5c7fd" />
+<img width="1738" height="1171" alt="image" src="https://github.com/user-attachments/assets/0fe4c39b-de7a-493b-b387-8cc6488d7fd6" />
+
 
 **Frontend SPA layers:**
 1. **Views** — pages mapped to routes
