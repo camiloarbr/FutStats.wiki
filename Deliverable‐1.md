@@ -26,6 +26,7 @@ Main entities:
 - **User:** system user with role (admin / user)
 
 ## Architecture Diagram
+<img width="1247" height="675" alt="image" src="https://github.com/user-attachments/assets/eb888100-19d6-4cba-a6ca-9ccee5d5c7fd" />
 
 **Frontend SPA layers:**
 1. **Views** — pages mapped to routes
