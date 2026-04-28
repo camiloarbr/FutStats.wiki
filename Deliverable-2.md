@@ -346,8 +346,6 @@ flowchart TD
 			E4["MatchEntity · matches\nid · date · stadium · scores\nManyToOne homeTeam/awayTeam CASCADE"]
 		end
 
-		subgraph Bootstrap ["Bootstrap"]
-		end
 	end
 
 	DB[("SQLite\nfutstats.sqlite\nTYPEORM_SYNCHRONIZE")]
