@@ -80,6 +80,143 @@ Format rules:
 
 <img width="442" height="1060" alt="DiagramaFutbol drawio" src="https://github.com/user-attachments/assets/a74fe884-cd25-434c-afdf-922e0e654b7d" />
 
+### Diagrama de clases (Mermaid)
+
+```mermaid
+classDiagram
+	class TeamInterface {
+		+number id
+		+string imageUrl
+		+string name
+		+string country
+		+string league
+		+number foundedYear
+		+number matchesPlayed
+		+number wins
+		+number draws
+		+number losses
+		+number goalsFor
+		+number goalsAgainst
+		+number points
+	}
+
+	class PlayerInterface {
+		+number id
+		+string imageUrl
+		+string fullName
+		+string position
+		+string nationality
+		+number shirtNumber
+		+number matchesPlayed
+		+number goals
+		+number assists
+		+number shots
+		+number passes
+		+number yellowCards
+		+number redCards
+		+number minutesPlayed
+		+number teamId
+	}
+
+	class MatchInterface {
+		+number id
+		+Date date
+		+string stadium
+		+number homeScore
+		+number awayScore
+		+number possessionHome
+		+number possessionAway
+		+number shotsHome
+		+number shotsAway
+		+number foulsHome
+		+number foulsAway
+		+number homeTeamId
+		+number awayTeamId
+	}
+
+	class UserInterface {
+		+number id
+		+string username
+		+string email
+		+string passwordHash
+		+string role
+		+Date createdAt
+		+boolean isActive
+	}
+
+	class TeamService {
+		+getAll() TeamInterface[]
+		+getById(id) TeamInterface
+		+create(dto) TeamInterface
+		+update(id, dto) TeamInterface
+		+delete(id) boolean
+	}
+
+	class PlayerService {
+		+getAll() PlayerInterface[]
+		+getById(id) PlayerInterface
+		+getByTeam(teamId) PlayerInterface[]
+		+getTopScorers(limit) PlayerInterface[]
+		+create(dto) PlayerInterface
+		+update(id, dto) PlayerInterface
+		+delete(id) boolean
+	}
+
+	class MatchService {
+		+getAll() MatchInterface[]
+		+getById(id) MatchInterface
+		+getByTeam(teamId) MatchInterface[]
+		+create(dto) MatchInterface
+		+update(id, dto) MatchInterface
+		+delete(id) boolean
+	}
+
+	class CreateTeamDTO {
+		<<DTO>>
+		Omit~TeamInterface, id~
+	}
+
+	class UpdateTeamDTO {
+		<<DTO>>
+		Partial~Omit~TeamInterface, id~~
+	}
+
+	class CreatePlayerDTO {
+		<<DTO>>
+		Omit~PlayerInterface, id~
+	}
+
+	class UpdatePlayerDTO {
+		<<DTO>>
+		Partial~Omit~PlayerInterface, id~~
+	}
+
+	class CreateMatchDTO {
+		<<DTO>>
+		Omit~MatchInterface, id~
+	}
+
+	class UpdateMatchDTO {
+		<<DTO>>
+		Partial~Omit~MatchInterface, id~~
+	}
+
+	TeamInterface "1" --> "0..*" PlayerInterface : has many (teamId)
+	TeamInterface "1" --> "0..*" MatchInterface : home team (homeTeamId)
+	TeamInterface "1" --> "0..*" MatchInterface : away team (awayTeamId)
+
+	TeamService ..> TeamInterface : operates on
+	PlayerService ..> PlayerInterface : operates on
+	MatchService ..> MatchInterface : operates on
+
+	TeamService ..> CreateTeamDTO : uses
+	TeamService ..> UpdateTeamDTO : uses
+	PlayerService ..> CreatePlayerDTO : uses
+	PlayerService ..> UpdatePlayerDTO : uses
+	MatchService ..> CreateMatchDTO : uses
+	MatchService ..> UpdateMatchDTO : uses
+```
+
 Main entities:
 - **Team:** football club with season statistics
 - **Player:** player associated to a team
