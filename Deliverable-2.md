@@ -243,6 +243,131 @@ flowchart TD
 	API -. "Bootstrap\nseedAdmin()" .-> DB
 ```
 
+### 2 — Arquitectura Front-end
+
+```mermaid
+flowchart TD
+	Browser["Browser"]
+
+	subgraph SPA ["Vue 3 SPA · Nginx :80"]
+
+		subgraph Boot ["Bootstrap · main.ts"]
+			B1["1. Restore session\nAuthStorage → useAuthStore"]
+			B2["2. FutStatsDataService\nloadAll teams · players · matches"]
+			B3["3. Mount app"]
+			B1 --> B2 --> B3
+		end
+
+		subgraph Routing ["Vue Router 4"]
+			R1["Navigation guard\nrequiresAuth → redirect /login\nadminOnly → redirect /home"]
+		end
+
+		subgraph Views ["Views"]
+			V1["TeamsView · TeamDetailView"]
+			V2["PlayersView · PlayerDetailView"]
+			V3["MatchesView · MatchDetailView"]
+			V4["AdminToolsView\nTeamsAdminView\nPlayersAdminView\nMatchesAdminView"]
+			V5["LoginView · HomeView"]
+		end
+
+		subgraph Components ["Components"]
+			C1["BarChart · LineChart\nDoughnutChart · RadarChart"]
+			C2["DataTable · SelectFilter"]
+			C3["StatCard · LeafletMap\nAppHeader · AppSidebar"]
+		end
+
+		subgraph Stores ["Pinia Stores"]
+			S1["useTeamsStore\nteams: TeamInterface[]"]
+			S2["usePlayersStore\nplayers: PlayerInterface[]"]
+			S3["useMatchesStore\nmatches: MatchInterface[]"]
+			S4["useAuthStore\naccessToken · currentUser\nisAuthenticated"]
+		end
+
+		subgraph Services ["Services"]
+			SV1["TeamService\nPlayerService\nMatchService"]
+			SV2["AuthService\nlogin · register"]
+			SV3["ApiClient (Axios)\nbase: VITE_API_BASE_URL\ninterceptor: Bearer token"]
+		end
+
+		subgraph Utils ["Utils"]
+			U1["Formatters\nformatMatchDate · formatScore\nbuildInitials · resolveInitialsClass"]
+			U2["LocalStorageUtils\nsavePiniaState · loadPiniaState"]
+			U3["AuthStorage\nfutstats_access_token\nfutstats_current_user"]
+		end
+	end
+
+	API["NestJS API · :3000/api"]
+
+	Browser --> Boot --> Routing --> Views
+	Views --> Components
+	Views --> Stores --> Services
+	Services --> Utils
+	SV3 -- "Bearer JWT" --> API
+```
+
+### 3 — Arquitectura Back-end
+
+```mermaid
+flowchart TD
+	Client["Vue 3 SPA\nAxios · Authorization: Bearer JWT"]
+
+	subgraph API ["NestJS API · port 3000 · prefix /api"]
+
+		subgraph Guards ["Guards"]
+			G1["JwtAuthGuard\nverify Bearer token\n401 if missing or invalid"]
+			G2["RolesGuard\ncheck ROLES metadata\n403 if role mismatch"]
+		end
+
+		subgraph Public ["Public endpoints"]
+			P1["POST /api/auth/login"]
+			P2["POST /api/auth/register"]
+			P3["GET /api/teams · /api/teams/:id"]
+			P4["GET /api/players · /api/players/:id"]
+			P5["GET /api/matches · /api/matches/:id"]
+		end
+
+		subgraph Protected ["Protected · role: admin"]
+			A1["POST · PATCH · DELETE /api/teams"]
+			A2["POST · PATCH · DELETE /api/players"]
+			A3["POST · PATCH · DELETE /api/matches"]
+		end
+
+		subgraph Services ["Services"]
+			SV1["AuthService\nlogin · register · buildAuthResponse\nbcrypt compare · JWT signAsync"]
+			SV2["UsersService\ncreate · findByEmail · findById\ntoPublicUser"]
+			SV3["TeamsService\nfindAll · findOne · create\nupdate · remove"]
+			SV4["PlayersService\nfindAll · findOne · create\nupdate · remove"]
+			SV5["MatchesService\nfindAll · findOne · create\nupdate · remove · validateTeams"]
+		end
+
+		subgraph Entities ["TypeORM Entities"]
+			E1["UserEntity · users\nid · username · email(unique)\npasswordHash · role · createdAt · isActive"]
+			E2["TeamEntity · teams\nid · name · country · league\nstats · OneToMany players/matches"]
+			E3["PlayerEntity · players\nid · fullName · position\nstats · ManyToOne team CASCADE"]
+			E4["MatchEntity · matches\nid · date · stadium · scores\nManyToOne homeTeam/awayTeam CASCADE"]
+		end
+
+		subgraph Bootstrap ["Bootstrap"]
+			BS["seedAdmin()\nadmin@futstats.com\nadmin123"]
+		end
+	end
+
+	DB[("SQLite\nfutstats.sqlite\nTYPEORM_SYNCHRONIZE")]
+
+	Client --> Guards
+	Guards --> Public & Protected
+	P1 & P2 --> SV1 --> SV2
+	P3 & A1 --> SV3
+	P4 & A2 --> SV4
+	P5 & A3 --> SV5
+	SV1 & SV2 --> E1
+	SV3 --> E2
+	SV4 --> E3
+	SV5 --> E4
+	E1 & E2 & E3 & E4 --> DB
+	Bootstrap --> E1
+```
+
 Main entities:
 - **Team:** football club with season statistics
 - **Player:** player associated to a team
