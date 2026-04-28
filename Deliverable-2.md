@@ -215,7 +215,7 @@ classDiagram
 	PlayerService ..> UpdatePlayerDTO : uses
 	MatchService ..> CreateMatchDTO : uses
 	MatchService ..> UpdateMatchDTO : uses
-	```
+```
 
 ## Arquitectura: Diagramas
 
