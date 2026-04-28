@@ -347,7 +347,6 @@ flowchart TD
 		end
 
 		subgraph Bootstrap ["Bootstrap"]
-			BS["seedAdmin()\nadmin@futstats.com\nadmin123"]
 		end
 	end
 
@@ -364,7 +363,6 @@ flowchart TD
 	SV4 --> E3
 	SV5 --> E4
 	E1 & E2 & E3 & E4 --> DB
-	Bootstrap --> E1
 ```
 
 Main entities:
