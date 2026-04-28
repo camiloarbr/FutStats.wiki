@@ -76,6 +76,16 @@ Format rules:
 5. Front-end services query endpoints like `/api/teams`, `/api/players` and `/api/matches`.
 6. The back-end validates permissions, executes business rules and persists changes to the database.
 
+## Class Diagram
+
+<img width="442" height="1060" alt="DiagramaFutbol drawio" src="https://github.com/user-attachments/assets/a74fe884-cd25-434c-afdf-922e0e654b7d" />
+
+Main entities:
+- **Team:** football club with season statistics
+- **Player:** player associated to a team
+- **Match:** game between two teams with detailed metrics
+- **User:** system user with role (admin / user)
+
 ## Internal Review Criteria
 
 Before delivering, the team must check:
