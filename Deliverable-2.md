@@ -240,7 +240,6 @@ flowchart TD
 	Browser -- "HTTP :80\nGET static files" --> Nginx
 	Browser -- "HTTP :3000/api\nAuthorization: Bearer JWT" --> API
 	API -- "TypeORM\nCASCADE deletes" --> DB
-	API -. "Bootstrap\nseedAdmin()" .-> DB
 ```
 
 ### 2 — Arquitectura Front-end
