@@ -215,6 +215,116 @@ classDiagram
 	PlayerService ..> UpdatePlayerDTO : uses
 	MatchService ..> CreateMatchDTO : uses
 	MatchService ..> UpdateMatchDTO : uses
+	```
+
+## Arquitectura: Diagramas
+
+### 1 — Vista general
+
+```mermaid
+flowchart TD
+	Browser["Browser / Client"]
+
+	subgraph GCP ["GCP Instance · 34.132.46.53"]
+		Nginx["Nginx · port 80\nStatic SPA host"]
+		Backend["NestJS API · port 3000\n/api/*"]
+		DB[("SQLite\nfutstats.sqlite")]
+	end
+
+	Browser -- "HTTP :80 — static files" --> Nginx
+	Browser -- "HTTP :3000/api — Bearer JWT" --> Backend
+	Backend -- "TypeORM" --> DB
+```
+
+### 2 — Arquitectura Front-end
+
+```mermaid
+flowchart TD
+	Browser["Browser"]
+
+	subgraph SPA ["Vue 3 SPA · Nginx :80"]
+		Router["Vue Router 4\nguards: requiresAuth · adminOnly"]
+
+		subgraph Views ["Views"]
+			V1["Teams · Players · Matches\nDetail · Index"]
+			V2["Admin: TeamsAdminView\nPlayersAdminView · MatchesAdminView"]
+			V3["LoginView · HomeView"]
+		end
+
+		subgraph Components ["Components"]
+			C1["BarChart · LineChart\nDoughnutChart · RadarChart"]
+			C2["DataTable · SelectFilter"]
+			C3["StatCard · LeafletMap\nAppHeader · AppSidebar"]
+		end
+
+		subgraph State ["Pinia Stores"]
+			S1["useTeamsStore"]
+			S2["usePlayersStore"]
+			S3["useMatchesStore"]
+			S4["useAuthStore"]
+		end
+
+		subgraph Services ["Services"]
+			SV1["TeamService · PlayerService\nMatchService"]
+			SV2["ApiClient (Axios)\nVITE_API_BASE_URL"]
+		end
+
+		subgraph Utils ["Utils"]
+			U1["Formatters"]
+			U2["LocalStorageUtils"]
+			U3["Seeders"]
+		end
+	end
+
+	API["NestJS API · :3000/api"]
+
+	Browser --> Router --> Views
+	Views --> Components
+	Views --> State --> Services
+	Services --> Utils
+	SV2 -- "Bearer JWT" --> API
+```
+
+### 3 — Arquitectura Back-end
+
+```mermaid
+flowchart TD
+	Client["Vue 3 SPA · Axios · Bearer JWT"]
+
+	subgraph API ["NestJS API · port 3000"]
+		subgraph Guards ["Guards"]
+			G1["JwtAuthGuard"]
+			G2["RolesGuard"]
+		end
+		subgraph Controllers ["Controllers"]
+			CT1["AuthController · /api/auth"]
+			CT2["TeamsController · /api/teams"]
+			CT3["PlayersController · /api/players"]
+			CT4["MatchesController · /api/matches"]
+		end
+		subgraph Services ["Services"]
+			SV1["AuthService · JWT sign/verify"]
+			SV2["UsersService"]
+			SV3["TeamsService"]
+			SV4["PlayersService"]
+			SV5["MatchesService"]
+		end
+		subgraph Modules ["Modules"]
+			M1["AuthModule · UsersModule"]
+			M2["TeamsModule · PlayersModule\nMatchesModule"]
+		end
+	end
+
+	DB[("SQLite · futstats.sqlite\nTypeORM")]
+
+	Client --> Guards --> Controllers
+	CT1 --> SV1 & SV2
+	CT2 --> SV3
+	CT3 --> SV4
+	CT4 --> SV5
+	SV1 & SV2 --> M1
+	SV3 & SV4 & SV5 --> M2
+	M1 & M2 -- "TypeORM entities" --> DB
 ```
 
 Main entities:
